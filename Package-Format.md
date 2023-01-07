@@ -2,9 +2,8 @@ There should be a **self.json** under the root of the package with content like 
 
 ```json
 {
-    "format_version": 100,
+    "format_version": 0,
     "identifier": "liteloaderbds",
-    "name": "LiteLoaderBDS",
     "version": "2.9.0",
     "applicable_game_version": [
         "==1.19.50",
@@ -20,6 +19,7 @@ There should be a **self.json** under the root of the package with content like 
         "preloader": ["==2.9.0"]
     },
     "information": {
+        "name": "LiteLoaderBDS",
         "author": "LiteLDev",
         "license": "Modified LGPL-3.0",
         "homepage": "www.litebds.com",
