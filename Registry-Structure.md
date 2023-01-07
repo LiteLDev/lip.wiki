@@ -3,6 +3,7 @@ index.json
 ```json
 {
     "format_version": 0,
+    "identifier": "main",
     "local": [
         {
             "identifier": "bds-hash-table",
