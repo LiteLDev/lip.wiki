@@ -56,7 +56,7 @@ Indicates the format of the tooth.json file. Lip will parse tooth.json according
 }
 ```
 
-### Note
+### Notes
 
 Now only 1 is a legal value.
 
@@ -64,7 +64,7 @@ Now only 1 is a legal value.
 
 Declares the tooth's tooth path, which is the tooth's unique identifier (when combined with the tooth version number).
 
-### Example
+### Examples
 
 ```json
 {
@@ -72,7 +72,7 @@ Declares the tooth's tooth path, which is the tooth's unique identifier (when co
 }
 ```
 
-### Note
+### Notes
 
 The tooth path must uniquely identify your tooth. For most teeth, the path is a URL where Lip can find the code. For teeth that won’t ever be downloaded directly, the module path can be just some name you control that will ensure uniqueness.
 
@@ -116,7 +116,7 @@ We adopted [Semantic Versioning 2.0.0](https://semver.org) and simplified its ru
 
      Example: 1.0.0-alph < 1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0.
 
-### Example
+### Examples
 
 Example of a production release:
 
@@ -142,27 +142,76 @@ Example of a early development release:
 }
 ```
 
-### Note
+### Notes
 
 When releasing your tooth, you should set the Git tag with prefix "v", e.g. v1.2.3. Otherwise, Lip will not correctly parse the tags.
 
 ## dependencies
 
-Version parsing works in applicable_game_version and dependencies. Parsing rules are listed below:
+### Syntax
 
-- 1.2.0 Must match 1.2.0 exactly
-- >1.2.0 Must be greater than 1.2.0 but keeping the major version, e.g. 1.3.0, 1.4.0, etc., but not 2.0.0
-- >=1.2.0 etc.
-- <1.2.0
-- <=1.2.0
-- !1.2.0 Must not be 1.2.0
-- 1.2.x 1.2.0, 1.2.1, etc., but not 1.3.0
+Lip provides some version matching rules:
 
-All rules in the outermost list will be calculated with OR, and rules in nested lists will be calculated with AND. In the example above, libopenssl3 can match version 3.0.5, 3.0.6, 3.0.7 and 3.0.9 but not 3.0.8.
+- **1.2.0** Must match 1.2.0 exactly
+- **>1.2.0** Must be greater than 1.2.0 but keeping the major version, e.g. 1.3.0, 1.4.0, etc., but not 2.0.0
+- **>=1.2.0** etc.
+- **<1.2.0**
+- **<=1.2.0**
+- **!1.2.0** Must not be 1.2.0
+- **1.2.x** 1.2.0, 1.2.1, etc., but not 1.3.0
+
+All rules in the outermost list will be calculated with OR, and rules in nested lists will be calculated with AND. In the following example, libopenssl3 can match version 3.0.5, 3.0.6, 3.0.7 and 3.0.9 but not 3.0.8 and you can regard its rule as:
+
+```
+(>=3.0.5 AND <=3.0.7) OR 3.0.9
+```
+
+Multi-level nesting is not allowed.
+
+### Examples
+
+```json
+{
+    "dependencies": {
+        "libopenssl": ["1.1.0", "1.1.1"],
+        "libopenssl3": [
+            [">=3.0.5", "<=3.0.7"],
+            "3.0.9"
+        ],
+        "libsqlite3": ["3.0.x"],
+        "preloader": ["2.9.0"]
+    }
+}
+```
+
+### Notes
+
+Minor version wildcard is not allowed, e.g. you cannot use 1.x.x.
 
 ## information
 
 Declares necessary information of your tooth, and add any information as you like.
+
+### Syntax
+
+This field has no syntax restriction. You can write anything following JSON rules.
+
+### Examples
+
+```json
+{
+    "information": {
+        "name": "LiteLoaderBDS",
+        "description": "Epoch-making and cross-language Bedrock Dedicated Server plugin loader.",
+        "author": "LiteLDev",
+        "license": "Modified LGPL-3.0",
+        "homepage": "www.litebds.com",
+        "thanks": "All contributors!"
+    }
+}
+```
+
+### Notes
 
 Some fields are customary and might be shown on the search pages of some registries. These fields are listed below:
 
