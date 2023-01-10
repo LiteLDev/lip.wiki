@@ -1,4 +1,4 @@
-There should be a **self.json** under the root of the package with content like belows:
+A package managed by Lip is called a tooth. In the root of every tooth, there should be a **tooth.json** with content like belows:
 
 ```json
 {
