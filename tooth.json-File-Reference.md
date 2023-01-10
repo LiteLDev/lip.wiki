@@ -16,6 +16,12 @@ You can generate a tooth.json file by running the lip tooth init command. The fo
 lip tooth init example.com/mytooth
 ```
 
+If you are not sure whether there is any mistake in your tooth.json or not, please run the command below to check:
+
+```shell
+lip tooth check
+```
+
 ## Example
 
 A tooth.json includes directives as shown in the following example. These are described elsewhere in this topic.
